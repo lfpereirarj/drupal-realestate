@@ -1,0 +1,15 @@
+name: Real Estate
+type: theme
+description: 'Tema customizado para o portal imobiliário'
+core_version_requirement: ^11
+base theme: olivero
+libraries:
+  - realestate/global
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  breadcrumb: Breadcrumb
+  highlighted: Highlighted
+  content: Content
+  sidebar: Sidebar
+  footer: Footer

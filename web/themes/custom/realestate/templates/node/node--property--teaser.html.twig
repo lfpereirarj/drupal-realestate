@@ -1,0 +1,64 @@
+{%
+  set classes = [
+    'property-card',
+    'node--type-' ~ node.bundle|clean_class,
+  ]
+%}
+
+<article{{ attributes.addClass(classes) }}>
+
+  {# Imagem de destaque #}
+  {% if content.field_photos[0] %}
+    <div class="property-card__image">
+      {{ content.field_photos[0] }}
+    </div>
+  {% else %}
+    <div class="property-card__image--placeholder">
+      Sem foto disponível
+    </div>
+  {% endif %}
+
+  <div class="property-card__body">
+
+    {# Badge de Finalidade #}
+    {% if content.field_purpose[0] %}
+      {% set purpose = node.field_purpose.entity.label|lower %}
+      <span class="property-card__badge property-card__badge--{{ purpose }}">
+        {{ node.field_purpose.entity.label }}
+      </span>
+    {% endif %}
+
+    {# Título #}
+    <h3 class="property-card__title">
+      <a href="{{ url }}">{{ label }}</a>
+    </h3>
+
+    {# Preço #}
+    {% if content.field_price[0] %}
+      <div class="property-card__price">
+        R$ {{ node.field_price.value|number_format(0, ',', '.') }}
+      </div>
+    {% endif %}
+
+    {# Localização #}
+    {% if node.field_neighborhood.value %}
+      <div class="property-card__location">
+        {{ node.field_neighborhood.value }}
+      </div>
+    {% endif %}
+
+    {# Meta info #}
+    <div class="property-card__meta">
+      {% if node.field_bedrooms.value %}
+        <span>{{ node.field_bedrooms.value }} qtos</span>
+      {% endif %}
+      {% if node.field_bathrooms.value %}
+        <span>{{ node.field_bathrooms.value }} ban.</span>
+      {% endif %}
+      {% if node.field_area.value %}
+        <span>{{ node.field_area.value }}m²</span>
+      {% endif %}
+    </div>
+
+  </div>
+</article>
